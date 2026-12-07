@@ -4,5 +4,5 @@ certs/
 .env.*
 !.env.example
 
-/sample/
-/test/
+sample/
+test/
