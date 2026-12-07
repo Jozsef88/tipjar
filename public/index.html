@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TikTok Tipjar</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="home" class="panel" hidden>
+    <h1>TikTok Tipjar</h1>
+    <p>Válaszd ki az eszköz szerepét.</p>
+    <nav>
+      <a id="camera-link">Kamerás telefon</a>
+      <a id="viewer-link">LIVE megjelenítő</a>
+      <a id="control-link">Vezérlő és teszt</a>
+    </nav>
+    <p>A két telefon és a számítógép legyen ugyanazon a Wi-Fi hálózaton.</p>
+    <p id="home-error" class="error"></p>
+  </main>
+  <main id="camera-page" class="panel" hidden>
+    <h1>Kamera</h1>
+    <p>Indítsd el a kamerát, majd hagyd nyitva ezt az oldalt.</p>
+    <video id="preview" autoplay muted playsinline></video>
+    <button id="start-camera">Kamera indítása</button>
+    <button id="switch-camera" hidden>Kamera váltása</button>
+    <p id="camera-status" role="status"></p>
+    <button id="camera-reconnect" hidden>Átvétel ezen az eszközön</button>
+  </main>
+  <main id="control-page" class="panel" hidden>
+    <h1>Tipjar vezérlő</h1>
+    <p id="control-status" role="status"></p>
+    <p id="control-diagnostic" role="status">Az ajándékok állapota itt jelenik meg.</p>
+    <button id="test-one">1 rózsa teszt</button>
+    <button id="test-ten">10 rózsa teszt</button>
+    <button id="test-variety">250 különféle tesztajándék</button>
+    <p>A tesztek az aktív megjelenítőn jelennek meg. A valódi LIVE eseményeihez aktív TikTok-kapcsolat szükséges.</p>
+  </main>
+  <main id="viewer-page" hidden>
+    <video id="remote-video" autoplay muted playsinline></video>
+    <canvas id="jar" width="450" height="800"></canvas>
+    <div id="viewer-notice" role="status">Kapcsolódás…</div>
+    <button id="viewer-start">Hang és teljes képernyő</button>
+    <button id="viewer-reconnect" hidden>Átvétel ezen az eszközön</button>
+  </main>
+  <script src="/matter.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

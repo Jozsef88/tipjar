@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pimpi – cicajáték</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="scene" aria-label="A cica animációja">
+      <div id="animation" class="animation"></div>
+      <div id="loading" class="loading">A cica készülődik…</div>
+    </section>
+    <button id="audio-unlock" class="audio-unlock" type="button" hidden>Hang engedélyezése</button>
+  </main>
+  <aside class="controls">
+    <span id="connection" role="status">Kapcsolódás…</span>
+    <span id="details"></span>
+    <button id="test" type="button">🌹 Rózsa tesztelése</button>
+    <span id="error" role="alert"></span>
+  </aside>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

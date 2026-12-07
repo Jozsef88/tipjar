@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #10131d; color: #f7f8ff; font-family: system-ui, sans-serif; }
+[hidden] { display: none !important; }
+.panel { max-width: 550px; margin: auto; padding: 28px 20px; }
+h1 { margin-top: 0; }
+.panel p { color: #b6bfd1; line-height: 1.5; }
+nav { display: grid; gap: 12px; }
+button, nav a { display: inline-block; border: 0; border-radius: 12px; padding: 14px 18px; background: #815cff; color: white; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.panel button { margin: 8px 8px 0 0; }
+nav a:nth-child(2) { background: #158578; }
+nav a:nth-child(3) { background: #34425d; }
+.error { color: #ff9a9a !important; }
+#preview { display: block; width: 100%; max-height: 55vh; background: #202636; border-radius: 12px; object-fit: contain; }
+#viewer-page { position: fixed; inset: 0; overflow: hidden; background: #121721; }
+#remote-video, #jar { position: absolute; width: 100%; height: 100%; inset: 0; }
+#remote-video { object-fit: cover; }
+#jar { object-fit: contain; object-position: center bottom; pointer-events: none; }
+#viewer-notice { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; text-align: center; padding: 8px; border-radius: 10px; background: #111b; font-size: 13px; }
+#viewer-start { position: absolute; bottom: max(15px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #121a2dcc; }
+#viewer-reconnect { position: absolute; top: max(68px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); white-space: nowrap; }

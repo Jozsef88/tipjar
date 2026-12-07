@@ -1,0 +1,13 @@
+{
+  "name": "pimpi-cica",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/player.test.js test/sound.test.js test/server.test.js"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "^2.1.1"
+  }
+}
