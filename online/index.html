@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>TikTok Tipjar</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="stage">
+    <video id="video" autoplay muted playsinline></video>
+    <canvas id="jar" width="450" height="800"></canvas>
+    <div id="status" role="status">Indításra vár.</div>
+    <section id="controls">
+      <label for="access">Hozzáférési kulcs</label>
+      <input id="access" type="password" autocomplete="off" spellcheck="false">
+      <button id="start" type="button">Kamera és LIVE kapcsolat indítása</button>
+      <button id="test" type="button">Tesztrózsa</button>
+      <button id="hide" type="button">Vezérlők elrejtése</button>
+      <p>A tesztrózsa nem valódi ajándék. A LIVE indítása után térj vissza erre az oldalra.</p>
+    </section>
+    <button id="show" type="button" hidden>Vezérlők</button>
+  </main>
+  <script src="/matter.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
