@@ -29,26 +29,33 @@ const fragmentShader = `
   }
 `;
 
-export function cameraGeometry(sourceWidth, sourceHeight, viewWidth, viewHeight) {
+export function cameraGeometry(sourceWidth, sourceHeight, viewWidth, viewHeight, position = 0) {
   const sourceHorizontal = 1;
   const sourceVertical = sourceHeight / sourceWidth;
   const aspect = viewWidth / viewHeight;
-  const viewVertical = Math.min(sourceVertical * 0.7, sourceHorizontal / aspect * 0.7);
-  const viewHorizontal = viewVertical * aspect;
+  const minimumViewVertical = Math.min(sourceVertical * 0.7, sourceHorizontal / aspect * 0.7);
+  const minimumViewHorizontal = minimumViewVertical * aspect;
   let low = 0;
   let high = Math.PI / 2;
   for (let i = 0; i < 32; i++) {
     const angle = (low + high) / 2;
     const c = Math.cos(angle);
     const s = Math.sin(angle);
-    const z = c - viewHorizontal * s;
+    const z = c - minimumViewHorizontal * s;
     const fits = z > 0
-      && (s + viewHorizontal * c) / z <= sourceHorizontal * 0.98
-      && viewVertical / z <= sourceVertical * 0.98;
+      && (s + minimumViewHorizontal * c) / z <= sourceHorizontal * 0.98
+      && minimumViewVertical / z <= sourceVertical * 0.98;
     if (fits) low = angle;
     else high = angle;
   }
-  return { sourceHorizontal, sourceVertical, viewHorizontal, viewVertical, maxYaw: low };
+  const angle = low * Math.min(1, Math.abs(position));
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const sourceLimit = 0.99999;
+  const verticalLimit = sourceVertical * sourceLimit * c / (1 + sourceVertical * sourceLimit * aspect * s);
+  const horizontalLimit = (sourceHorizontal * sourceLimit * c - s) / (aspect * (c + sourceHorizontal * sourceLimit * s));
+  const viewVertical = Math.min(verticalLimit, horizontalLimit);
+  return { sourceHorizontal, sourceVertical, viewHorizontal: viewVertical * aspect, viewVertical, maxYaw: low };
 }
 
 function compileShader(gl, type, source) {
@@ -143,11 +150,12 @@ export function startCameraView(video, canvas, reportError) {
             hasFrame = true;
             lastUpload = now;
           }
-          const geometry = cameraGeometry(video.videoWidth, video.videoHeight, width, height);
+          const position = currentPosition(now);
+          const geometry = cameraGeometry(video.videoWidth, video.videoHeight, width, height, position);
           gl.viewport(0, 0, pixelWidth, pixelHeight);
           gl.uniform2f(sourceTan, geometry.sourceHorizontal, geometry.sourceVertical);
           gl.uniform2f(viewTan, geometry.viewHorizontal, geometry.viewVertical);
-          gl.uniform1f(yaw, currentPosition(now) * geometry.maxYaw);
+          gl.uniform1f(yaw, position * geometry.maxYaw);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           canvas.hidden = false;
           video.classList.add('camera-rendered');
