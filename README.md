@@ -2,17 +2,27 @@
 
 ## Egytelefonos Vercel + Euler változat
 
-Ez a változat a telefon saját kameráját és a böngészőből elérhető Euler LIVE WebSocketet használja. Az eredeti kéttelefonos helyi alkalmazás továbbra is rendelkezésre áll az alábbi fejezetek szerint.
+Ez a változat a JustBudapest Erzsébet téri élő kameraképét és a böngészőből elérhető Euler LIVE WebSocketet használja. A kamerakép felhasználásához és továbbközvetítéséhez szükséges jogosultságokról a felhasználónak gondoskodnia kell. Az élőkép elérhetősége a külső szolgáltatótól függ. Az eredeti kéttelefonos helyi alkalmazás továbbra is rendelkezésre áll az alábbi fejezetek szerint.
 
 1. Az Euler-fiókban hozz létre API-kulcsot, és jegyezd fel az account ID-t. A kulcsot ne tedd forráskódba vagy Gitbe.
 2. A Vercel projekt Production környezeti változóihoz add meg: `EULER_API_KEY`, `EULER_ACCOUNT_ID`, valamint egy külön, hosszú és véletlenszerű `TIPJAR_ACCESS_KEY` értéket. A helyi `.env` fájlban jelenleg használt `EUILER_API` név is támogatott; a Vercelben inkább `EULER_API_KEY` néven add meg. A hozzáférési kulcs legalább 32 karakter legyen; generáld jelszókezelővel. Ne használd erre az Euler API-kulcsot.
 3. A Vercel-projektben a `npm run build` build készíti a statikus oldalt a `dist` mappába. A `api/token.js` külön Vercel Function. A változók megadása után új deploy szükséges.
-4. A telefon böngészőjében nyisd meg a deployolt HTTPS-oldalt. A LIVE indítása előtt add meg a `TIPJAR_ACCESS_KEY` értékét, és nyomd meg a **Kamera és LIVE kapcsolat indítása** gombot. Az Euler-kulcsot soha ne írd be ezen az oldalon. Engedélyezd a kamerát és a hangot.
+4. A telefon böngészőjében nyisd meg a deployolt HTTPS-oldalt: a budapesti élőkép automatikusan elindul. A LIVE indítása előtt add meg a `TIPJAR_ACCESS_KEY` értékét, és nyomd meg a **LIVE kapcsolat indítása** gombot. Az Euler-kulcsot soha ne írd be ezen az oldalon. A hanghoz szükség lehet az indítógomb megnyomására.
 5. Indítsd el a TikTok LIVE-ot mobiljáték/képernyőmegosztás módban, és térj vissza az oldalra. Ha nem élőzöl még, a kapcsolat az offline LIVE miatt újrapróbálkozik. A LIVE során ne mutasd a kulcsot: a vezérlők elrejthetők.
 
 Az API-kulcsot a Vercel szerveroldali környezete kezeli; a böngésző 60 másodpercig érvényes, erre a felhasználóra korlátozott Euler-jogosultságot kap. A hozzáférési kulcs védi a tokenkiadást, de internetre kitett végpontnál a Vercel tűzfalában külön kéréskorlátozás is ajánlott. A projekt és a deploymentek hozzáférését korlátozd.
 
-A `Tesztrózsa` gomb nem vásárol TikTok-ajándékot. A telefonos képernyőmegosztás és a kamera egyidejű működése, a hang TikTokba jutása, valamint a valódi gift-események és az Euler ingyenes csomagjának jogosultságai valós készüléken és LIVE-ban külön ellenőrzendők. Hálózati szünet alatt érkező giftek pótlása nem garantált, és a hiányzó helyi ikon helyett az ajándék azonosítója jelenik meg.
+A `Tesztrózsa` gomb nem vásárol TikTok-ajándékot. A telefonos képernyőmegosztás, a hang TikTokba jutása, valamint a valódi gift-események és az Euler ingyenes csomagjának jogosultságai valós készüléken és LIVE-ban külön ellenőrzendők. Hálózati szünet alatt érkező giftek pótlása nem garantált, és a hiányzó helyi ikon helyett az ajándék azonosítója jelenik meg.
+
+### TikTok LIVE Studio
+
+1. Az új változat telepítése után a LIVE Studio jelenetében adj hozzá egy **Link** forrást. A címe legyen `https://SAJAT-VERCEL-CIM/#studio=HOZZAFERESI_KULCS`, az utolsó rész helyére a `TIPJAR_ACCESS_KEY` értékét írva. Ez a teljes cím titkos: aki megismeri, hozzáférhet az Euler-kapcsolathoz. Ne mutasd képernyőmegosztásban, és ne küldd el másnak. A kulcsot az oldal URL-fragmentumban használja, nem a kérés útvonalában.
+2. A Studio-nézet automatikusan indítja a budapesti élőképet, az Euler-kapcsolatot és a városi hangot; vezérlőgombokat nem mutat. A hibák a képen megjelennek. A forrást igazítsd a LIVE vásznához, és a hangkeverőben ellenőrizd a hangot.
+3. Ha a Studio böngészőforrása letiltja az automatikus hangot, a városi hangfájl a telepített oldal `/city-ambience.mp3` címéről letölthető és a Studio hangkeverőjében külön médiahangként hozzáadható, ismétléssel. Kerüld a dupla lejátszást. A koppanások automatikus lejátszása a Studio böngészőjének beállításaitól függ, és külön ellenőrizendő.
+
+A LIVE-chatben az önálló `J` vagy `B` üzenet jobbra, illetve balra forgatja a virtuális kameranézetet; a kisbetű is használható. A WebGL-alapú perspektivikus vetítés simán fordul, de nem forgatja a fizikai kamerát, nem hoz létre valódi mélységet, és az eredeti képen kívülre nem lát. A tipjar a helyén marad. A chatparancsokhoz működő Euler-kapcsolat kell; valódi LIVE-ban külön ellenőrizendők. Az élőképen enyhe élesítés és színjavítás van, ami új részleteket nem hoz létre. Ha a WebGL nem támogatott vagy leáll, az oldal jelzi a hibát, és az eredeti képet mutatja.
+
+A városi háttérhang [szegvari budapesti utcai felvétele](https://freesound.org/people/szegvari/sounds/523184/), CC0 licenccel. Nem a kamera saját hangja, hanem külön, ismétlődő felvétel. A korábbi Euler-kapcsolati hiba és a valódi ajándékok fogadása továbbra is valós LIVE-ban ellenőrzendő.
 
 Helyi build ellenőrzése: `npm run build`. A `.env` fájlt a `.gitignore` és a `.vercelignore` is kizárja; a Vercelbe ne töltsd fel.
 

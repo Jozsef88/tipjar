@@ -1,11 +1,24 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; height: 100%; background: #10131d; color: white; font-family: system-ui, sans-serif; }
 [hidden] { display: none !important; }
+.studio #controls, .studio #show, .studio #status:not(.error) { display: none !important; }
 #stage { position: fixed; inset: 0; overflow: hidden; }
-#video, #jar { position: absolute; inset: 0; width: 100%; height: 100%; }
+#video, #camera-view, #jar { position: absolute; inset: 0; width: 100%; height: 100%; }
 #video { object-fit: cover; }
+#video, #camera-view { filter: url(#webcam-sharpen) contrast(1.05) saturate(1.06); }
+#video.camera-rendered { filter: none; }
+#camera-view { pointer-events: none; }
 #jar { object-fit: contain; object-position: center bottom; pointer-events: none; }
 #status { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; text-align: center; padding: 8px; border-radius: 8px; background: #15192cdd; font-size: 13px; }
+#webcam-status { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 42px); left: 10px; right: 10px; text-align: center; padding: 8px; border-radius: 8px; background: #15192cdd; font-size: 13px; }
+#audio-status { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 84px); left: 10px; right: 10px; text-align: center; padding: 8px; border-radius: 8px; background: #15192cdd; font-size: 13px; }
+#camera-render-status { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 126px); left: 10px; right: 10px; text-align: center; padding: 8px; border-radius: 8px; background: #15192cdd; font-size: 13px; }
+#camera-hint { position: absolute; top: calc(max(10px, env(safe-area-inset-top)) + 168px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 7px 12px; border-radius: 8px; background: #10131dcc; font-size: 14px; }
+.studio #camera-hint { top: max(10px, env(safe-area-inset-top)); }
+.studio #status { top: calc(max(10px, env(safe-area-inset-top)) + 42px); }
+.studio #webcam-status { top: calc(max(10px, env(safe-area-inset-top)) + 84px); }
+.studio #audio-status { top: calc(max(10px, env(safe-area-inset-top)) + 126px); }
+.studio #camera-render-status { top: calc(max(10px, env(safe-area-inset-top)) + 168px); }
 #controls { position: absolute; bottom: max(12px, env(safe-area-inset-bottom)); left: 12px; right: 12px; background: #10131dea; padding: 14px; border-radius: 12px; }
 #controls label { display: block; font-size: 14px; margin-bottom: 5px; }
 #controls input { width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #8794aa; border-radius: 8px; font-size: 16px; }
